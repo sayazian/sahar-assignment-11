@@ -9,6 +9,7 @@ import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import java.util.Comparator;
 import java.util.List;
 
 @Controller
@@ -24,7 +25,8 @@ public class TransactionController {
     @GetMapping("/transactions")
     public String getTransactions(ModelMap model) {
         List<Transaction> transactionList = transactionRepository.findAll();
-        System.out.println("The number of transactions found is:" + transactionList.size());
+//        System.out.println("The number of transactions found is:" + transactionList.size());
+        transactionList.sort(Comparator.comparing(Transaction::getDate));
         model.put("transactionList", transactionList);
         return "transactions";
     }
